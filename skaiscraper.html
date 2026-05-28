@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Skaiscraper — Philadelphia Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#0c0c0c;
+  --black2:#161616;
+  --black3:#1e1e1e;
+  --off-white:#f5f3ef;
+  --white:#ffffff;
+  --mid:#8a8580;
+  --light:#e8e5e0;
+  --lighter:#f0ede8;
+  --border:#e0ddd8;
+  --border-dark:#2a2a2a;
+  --font:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font);
+  background:var(--white);
+  color:var(--black);
+  font-size:13px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--black);color:var(--white);}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--off-white);}
+::-webkit-scrollbar-thumb{background:#ccc;}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(255,255,255,0.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+}
+.nav-logo{
+  font-size:12px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;text-decoration:none;color:var(--black);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--black);display:inline-block;
+}
+.nav-links{display:flex;gap:2.5rem;align-items:center;list-style:none;}
+.nav-links a{
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--mid);text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--black);}
+.nav-btn{
+  font-family:var(--font);font-size:11px;letter-spacing:0.14em;
+  text-transform:uppercase;padding:8px 20px;cursor:pointer;
+  background:var(--black);color:var(--white);border:none;
+  text-decoration:none;transition:opacity 0.2s;
+}
+.nav-btn:hover{opacity:0.75;}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;padding-top:56px;
+  display:grid;grid-template-rows:1fr auto;
+  background:var(--white);
+  position:relative;overflow:hidden;
+}
+.hero-inner{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 3rem 3rem;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:2.5rem;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--mid);}
+
+.hero-h1{
+  font-size:clamp(3.5rem,7.5vw,7rem);
+  font-weight:700;
+  line-height:0.95;
+  letter-spacing:-0.04em;
+  color:var(--black);
+  margin-bottom:3rem;
+  max-width:1000px;
+}
+.hero-h1 .ghost{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--black);
+}
+.hero-h1 .indent{padding-left:4rem;}
+
+.hero-cols{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:0;border-top:1px solid var(--border);
+  margin-top:auto;
+}
+.hero-col{
+  padding:2rem 2.5rem;
+  border-right:1px solid var(--border);
+}
+.hero-col:last-child{border-right:none;}
+.hero-col-label{
+  font-size:9px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:0.6rem;
+}
+.hero-col-val{font-size:13px;color:var(--black);font-weight:400;line-height:1.6;}
+.hero-col-big{font-size:2.4rem;font-weight:700;letter-spacing:-0.04em;line-height:1;}
+
+/* SKYLINE — positioned right side of hero */
+.hero-skyline{
+  position:absolute;
+  right:0;top:56px;bottom:0;
+  width:42%;
+  opacity:0.045;
+  pointer-events:none;
+}
+.hero-skyline svg{width:100%;height:100%;}
+
+/* ─── SECTION BASE ─── */
+.section{padding:7rem 3rem;border-top:1px solid var(--border);}
+.s-label{
+  font-size:9px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:0.75rem;display:block;
+}
+.s-title{
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:700;
+  letter-spacing:-0.04em;line-height:1.0;color:var(--black);
+}
+.s-title .ghost{color:transparent;-webkit-text-stroke:1.2px var(--black);}
+
+/* ─── TEAM ─── */
+.team-section{background:var(--black);border-top:none;}
+.team-section .s-label{color:#555;}
+.team-section .s-title{color:var(--white);}
+.team-section .s-title .ghost{-webkit-text-stroke-color:rgba(255,255,255,0.3);}
+
+.team-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:4rem;
+  padding-bottom:2rem;
+  border-bottom:1px solid var(--border-dark);
+}
+.team-note{
+  font-size:11px;color:#555;max-width:280px;line-height:1.7;font-weight:300;
+  letter-spacing:0.02em;
+}
+
+.team-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+
+.card{
+  background:var(--black2);
+  border:1px solid var(--border-dark);
+  overflow:hidden;
+  transition:border-color 0.3s;
+}
+.card:hover{border-color:#404040;}
+
+/* Photo area */
+.card-photo{
+  width:100%;aspect-ratio:3/4;
+  background:var(--black3);
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.card-photo-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:10px;
+}
+.card-photo-icon{
+  width:56px;height:56px;border-radius:50%;
+  border:1px solid #2a2a2a;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;color:#333;
+  letter-spacing:-0.02em;
+}
+.card-photo-hint{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#2e2e2e;}
+
+/* overlay label on photo */
+.card-photo-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1rem 1.25rem 0.85rem;
+  background:linear-gradient(transparent,rgba(0,0,0,0.85));
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.card-photo-name{
+  font-size:14px;font-weight:700;color:var(--white);
+  letter-spacing:-0.02em;line-height:1.1;
+}
+.card-photo-id{
+  font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:#555;
+}
+
+/* Card body */
+.card-body{padding:1.5rem 1.25rem 1.25rem;border-top:1px solid var(--border-dark);}
+.card-role{
+  font-size:9px;letter-spacing:0.18em;text-transform:uppercase;
+  color:#555;margin-bottom:1rem;
+}
+.card-field{margin-bottom:1rem;}
+.card-field:last-of-type{margin-bottom:0;}
+.cf-label{
+  font-size:8px;letter-spacing:0.2em;text-transform:uppercase;
+  color:#3a3a3a;margin-bottom:4px;
+}
+.cf-val{font-size:11px;color:#888;line-height:1.65;font-weight:300;}
+.cf-val strong{color:#bbb;font-weight:500;}
+
+.card-tags{
+  display:flex;flex-wrap:wrap;gap:5px;
+  margin-top:1.25rem;padding-top:1.25rem;
+  border-top:1px solid var(--border-dark);
+}
+.ctag{
+  font-size:8px;letter-spacing:0.14em;text-transform:uppercase;
+  color:#3d3d3d;border:1px solid #222;padding:3px 9px;
+}
+
+/* ─── SERVICES ─── */
+.services-section{background:var(--off-white);}
+.svc-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:end;margin-bottom:5rem;
+}
+.svc-intro{font-size:12px;color:var(--mid);line-height:1.8;font-weight:300;max-width:340px;}
+
+.svc-list{display:flex;flex-direction:column;}
+.svc-row{
+  display:grid;grid-template-columns:56px 1fr 1fr auto;
+  gap:2rem;align-items:start;
+  padding:2.5rem 0;
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+  cursor:default;
+}
+.svc-row:first-child{border-top:1px solid var(--border);}
+.svc-row:hover .svc-name{letter-spacing:-0.01em;}
+.svc-n{font-size:11px;color:var(--mid);padding-top:3px;letter-spacing:0.05em;}
+.svc-name{
+  font-size:clamp(1rem,1.8vw,1.4rem);font-weight:700;
+  letter-spacing:-0.03em;color:var(--black);
+  transition:letter-spacing 0.3s;line-height:1.1;
+}
+.svc-desc{font-size:11px;color:var(--mid);line-height:1.75;font-weight:300;}
+.svc-arrow{
+  font-size:16px;color:var(--light);
+  padding-top:3px;transition:color 0.2s,transform 0.2s;
+}
+.svc-row:hover .svc-arrow{color:var(--black);transform:translate(3px,-3px);}
+
+/* ─── WHY ─── */
+.why-section{background:var(--white);}
+.why-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  margin-top:4rem;
+}
+.why-item{
+  background:var(--white);
+  padding:2.5rem 2rem;
+}
+.why-num{
+  font-size:3.5rem;font-weight:700;letter-spacing:-0.05em;
+  color:var(--lighter);line-height:1;margin-bottom:1rem;
+}
+.why-title{font-size:13px;font-weight:700;color:var(--black);margin-bottom:0.6rem;letter-spacing:-0.02em;}
+.why-desc{font-size:11px;color:var(--mid);line-height:1.7;font-weight:300;}
+
+/* ─── PROCESS ─── */
+.process-section{background:var(--off-white);}
+.process-cols{
+  display:grid;grid-template-columns:1fr 2fr;
+  gap:6rem;margin-top:4rem;align-items:start;
+}
+.process-left .s-title{margin-bottom:1.5rem;}
+.process-left p{font-size:12px;color:var(--mid);line-height:1.8;font-weight:300;}
+
+.process-steps{display:flex;flex-direction:column;}
+.ps{
+  display:grid;grid-template-columns:44px 1fr;
+  gap:1.5rem;padding:2rem 0;
+  border-bottom:1px solid var(--border);
+  align-items:start;
+}
+.ps:first-child{border-top:1px solid var(--border);}
+.ps-n{font-size:11px;color:var(--mid);letter-spacing:0.06em;padding-top:2px;}
+.ps-content{}
+.ps-name{font-size:14px;font-weight:700;letter-spacing:-0.03em;color:var(--black);margin-bottom:0.4rem;}
+.ps-desc{font-size:11px;color:var(--mid);line-height:1.7;font-weight:300;}
+
+/* ─── CONTACT ─── */
+.contact-section{background:var(--black);border-top:none;padding:8rem 3rem;}
+.contact-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:end;
+}
+.contact-big{
+  font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;
+  letter-spacing:-0.04em;line-height:0.95;color:var(--white);
+}
+.contact-big .ghost{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.25);}
+.contact-sub{
+  font-size:12px;color:#555;line-height:1.8;
+  font-weight:300;margin-top:2rem;max-width:320px;
+}
+.contact-btn{
+  display:inline-block;margin-top:2.5rem;
+  font-family:var(--font);font-size:11px;letter-spacing:0.18em;
+  text-transform:uppercase;padding:14px 32px;
+  background:var(--white);color:var(--black);
+  text-decoration:none;font-weight:700;
+  transition:opacity 0.2s;
+}
+.contact-btn:hover{opacity:0.8;}
+
+.contact-right{}
+.ci{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 0;border-bottom:1px solid #1e1e1e;
+}
+.ci:first-child{border-top:1px solid #1e1e1e;}
+.ci-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#3a3a3a;}
+.ci-val{font-size:12px;color:#777;}
+.ci-val a{color:#777;text-decoration:none;transition:color 0.2s;}
+.ci-val a:hover{color:var(--white);}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--black);
+  border-top:1px solid #1a1a1a;
+  padding:1.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer p{font-size:10px;color:#333;letter-spacing:0.15em;text-transform:uppercase;}
+
+/* ─── ANIMATIONS ─── */
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:up 0.6s 0.1s both ease;}
+.hero-h1{animation:up 0.7s 0.2s both ease;}
+.hero-cols{animation:up 0.6s 0.45s both ease;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav{padding:0 1.5rem;}
+  .hero-inner,.section,.contact-section{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero-h1{font-size:2.8rem;}
+  .hero-h1 .indent{padding-left:1.5rem;}
+  .hero-cols{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:1fr;}
+  .svc-row{grid-template-columns:40px 1fr;gap:1rem;}
+  .svc-desc,.svc-arrow{display:none;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .process-cols{grid-template-columns:1fr;}
+  .contact-inner{grid-template-columns:1fr;gap:3rem;}
+  .svc-header{grid-template-columns:1fr;}
+  .hero-skyline{width:60%;opacity:0.03;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-dot"></span>
+    Skaiscraper
+  </a>
+  <ul class="nav-links">
+    <li><a href="#team">Team</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Philly skyline line-art -->
+  <div class="hero-skyline">
+    <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMax meet">
+      <g fill="none" stroke="#0c0c0c" stroke-width="0.8">
+        <!-- Liberty Place 1 — tallest -->
+        <rect x="60" y="80" width="52" height="680"/>
+        <rect x="72" y="50" width="28" height="38"/>
+        <rect x="82" y="22" width="8" height="32"/>
+        <line x1="86" y1="0" x2="86" y2="22"/>
+        <!-- LP1 windows -->
+        <rect x="66" y="110" width="7" height="11" opacity="0.6"/>
+        <rect x="79" y="110" width="7" height="11" opacity="0.6"/>
+        <rect x="92" y="110" width="7" height="11" opacity="0.6"/>
+        <rect x="66" y="134" width="7" height="11" opacity="0.6"/>
+        <rect x="79" y="134" width="7" height="11" opacity="0.6"/>
+        <rect x="92" y="134" width="7" height="11" opacity="0.6"/>
+        <rect x="66" y="158" width="7" height="11" opacity="0.6"/>
+        <rect x="79" y="158" width="7" height="11" opacity="0.6"/>
+        <rect x="92" y="158" width="7" height="11" opacity="0.6"/>
+        <rect x="66" y="182" width="7" height="11" opacity="0.6"/>
+        <rect x="79" y="182" width="7" height="11" opacity="0.6"/>
+        <rect x="92" y="182" width="7" height="11" opacity="0.6"/>
+        <rect x="66" y="206" width="7" height="11" opacity="0.6"/>
+        <rect x="79" y="206" width="7" height="11" opacity="0.6"/>
+        <rect x="92" y="206" width="7" height="11" opacity="0.6"/>
+        <rect x="66" y="230" width="7" height="11" opacity="0.4"/>
+        <rect x="79" y="230" width="7" height="11" opacity="0.4"/>
+        <rect x="92" y="230" width="7" height="11" opacity="0.4"/>
+
+        <!-- Liberty Place 2 -->
+        <rect x="128" y="140" width="46" height="620"/>
+        <rect x="138" y="112" width="26" height="36"/>
+        <rect x="147" y="92" width="8" height="24"/>
+        <rect x="134" y="170" width="6" height="10" opacity="0.5"/>
+        <rect x="145" y="170" width="6" height="10" opacity="0.5"/>
+        <rect x="156" y="170" width="6" height="10" opacity="0.5"/>
+        <rect x="134" y="194" width="6" height="10" opacity="0.5"/>
+        <rect x="145" y="194" width="6" height="10" opacity="0.5"/>
+        <rect x="156" y="194" width="6" height="10" opacity="0.5"/>
+        <rect x="134" y="218" width="6" height="10" opacity="0.3"/>
+        <rect x="145" y="218" width="6" height="10" opacity="0.3"/>
+        <rect x="156" y="218" width="6" height="10" opacity="0.3"/>
+
+        <!-- Comcast Center -->
+        <rect x="190" y="60" width="58" height="700"/>
+        <rect x="196" y="78" width="8" height="14" opacity="0.5"/>
+        <rect x="210" y="78" width="8" height="14" opacity="0.5"/>
+        <rect x="224" y="78" width="8" height="14" opacity="0.5"/>
+        <rect x="238" y="78" width="8" height="14" opacity="0.5"/>
+        <rect x="196" y="104" width="8" height="14" opacity="0.5"/>
+        <rect x="210" y="104" width="8" height="14" opacity="0.5"/>
+        <rect x="224" y="104" width="8" height="14" opacity="0.5"/>
+        <rect x="238" y="104" width="8" height="14" opacity="0.5"/>
+        <rect x="196" y="130" width="8" height="14" opacity="0.4"/>
+        <rect x="210" y="130" width="8" height="14" opacity="0.4"/>
+        <rect x="224" y="130" width="8" height="14" opacity="0.4"/>
+        <rect x="238" y="130" width="8" height="14" opacity="0.4"/>
+        <rect x="196" y="156" width="8" height="14" opacity="0.4"/>
+        <rect x="210" y="156" width="8" height="14" opacity="0.4"/>
+        <rect x="224" y="156" width="8" height="14" opacity="0.4"/>
+        <rect x="238" y="156" width="8" height="14" opacity="0.4"/>
+
+        <!-- Mellon/BNY -->
+        <rect x="264" y="110" width="50" height="650"/>
+        <polygon points="264,110 289,55 314,110"/>
+        <rect x="270" y="140" width="7" height="12" opacity="0.4"/>
+        <rect x="283" y="140" width="7" height="12" opacity="0.4"/>
+        <rect x="296" y="140" width="7" height="12" opacity="0.4"/>
+        <rect x="270" y="166" width="7" height="12" opacity="0.4"/>
+        <rect x="283" y="166" width="7" height="12" opacity="0.4"/>
+        <rect x="296" y="166" width="7" height="12" opacity="0.4"/>
+        <rect x="270" y="192" width="7" height="12" opacity="0.3"/>
+        <rect x="283" y="192" width="7" height="12" opacity="0.3"/>
+        <rect x="296" y="192" width="7" height="12" opacity="0.3"/>
+
+        <!-- City Hall -->
+        <rect x="330" y="280" width="66" height="480"/>
+        <rect x="340" y="220" width="46" height="68"/>
+        <rect x="352" y="168" width="22" height="58"/>
+        <rect x="358" y="138" width="10" height="34"/>
+        <line x1="363" y1="118" x2="363" y2="138"/>
+        <circle cx="363" cy="248" r="14"/>
+        <rect x="336" y="305" width="8" height="12" opacity="0.4"/>
+        <rect x="350" y="305" width="8" height="12" opacity="0.4"/>
+        <rect x="364" y="305" width="8" height="12" opacity="0.4"/>
+        <rect x="378" y="305" width="8" height="12" opacity="0.4"/>
+        <rect x="336" y="330" width="8" height="12" opacity="0.4"/>
+        <rect x="350" y="330" width="8" height="12" opacity="0.4"/>
+        <rect x="364" y="330" width="8" height="12" opacity="0.4"/>
+        <rect x="378" y="330" width="8" height="12" opacity="0.4"/>
+
+        <!-- Mid buildings right -->
+        <rect x="412" y="240" width="38" height="520"/>
+        <rect x="416" y="260" width="6" height="10" opacity="0.3"/>
+        <rect x="427" y="260" width="6" height="10" opacity="0.3"/>
+        <rect x="438" y="260" width="6" height="10" opacity="0.3"/>
+        <rect x="416" y="282" width="6" height="10" opacity="0.3"/>
+        <rect x="427" y="282" width="6" height="10" opacity="0.3"/>
+        <rect x="438" y="282" width="6" height="10" opacity="0.3"/>
+
+        <rect x="464" y="300" width="32" height="460"/>
+        <rect x="508" y="280" width="28" height="480"/>
+        <rect x="548" y="340" width="24" height="420"/>
+
+        <!-- Foreground low -->
+        <rect x="0" y="560" width="55" height="220"/>
+        <rect x="590" y="580" width="50" height="200"/>
+
+        <!-- Ground line -->
+        <line x1="0" y1="760" x2="640" y2="760" stroke-width="1.2"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Philadelphia, PA · Est. 2025 · skaiscraper.tech</div>
+    <h1 class="hero-h1">
+      Enterprise<br/>
+      <span class="ghost">software</span><br/>
+      <span class="indent">for the</span><br/>
+      public good.
+    </h1>
+  </div>
+
+  <div class="hero-cols">
+    <div class="hero-col">
+      <div class="hero-col-label">// combined experience</div>
+      <div class="hero-col-big">20+</div>
+      <div class="hero-col-val" style="margin-top:0.4rem;font-size:11px;color:var(--mid);">years in enterprise software</div>
+    </div>
+    <div class="hero-col">
+      <div class="hero-col-label">// what we do</div>
+      <div class="hero-col-val">Legacy modernization, full-stack development & QA automation for government and nonprofit organizations.</div>
+    </div>
+    <div class="hero-col">
+      <div class="hero-col-label">// where we come from</div>
+      <div class="hero-col-val">Engineers from Fiserv, Comcast, T-Mobile, and Nuix — bringing big-tech discipline to public-sector challenges.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team-section" id="team">
+  <div class="team-header">
+    <div>
+      <span class="s-label">// 01 — The team</span>
+      <h2 class="s-title">Big tech.<br/><span class="ghost">Public mission.</span></h2>
+    </div>
+    <p class="team-note">We don't have a long list of agency clients. We have 20+ years of shipping real software at scale — and one important project we believe in.</p>
+  </div>
+
+  <div class="team-grid">
+
+    <!-- VASYL -->
+    <div class="card">
+      <div class="card-photo">
+        <div class="card-photo-placeholder">
+          <div class="card-photo-icon">VK</div>
+          <div class="card-photo-hint">Photo · coming soon</div>
+        </div>
+        <div class="card-photo-label">
+          <div class="card-photo-name">Vasyl<br/>Kazmenko</div>
+          <div class="card-photo-id">ID-001</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-role">Co-Founder · QA Lead & Automation</div>
+        <div class="card-field">
+          <div class="cf-label">// current</div>
+          <div class="cf-val"><strong>Software Engineer · Fiserv</strong><br/>King of Prussia, PA</div>
+        </div>
+        <div class="card-field">
+          <div class="cf-label">// expertise</div>
+          <div class="cf-val">8+ yrs in QA engineering across web & mobile (iOS/Android). Automation pipelines, CI/CD, cross-platform testing at enterprise scale.</div>
+        </div>
+        <div class="card-field">
+          <div class="cf-label">// track record</div>
+          <div class="cf-val">Fiserv · Growers · Goldfish</div>
+        </div>
+        <div class="card-tags">
+          <span class="ctag">TypeScript</span>
+          <span class="ctag">Selenium</span>
+          <span class="ctag">CI/CD</span>
+          <span class="ctag">API Testing</span>
+          <span class="ctag">iOS/Android</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANTHONY -->
+    <div class="card">
+      <div class="card-photo">
+        <div class="card-photo-placeholder">
+          <div class="card-photo-icon">AK</div>
+          <div class="card-photo-hint">Photo · coming soon</div>
+        </div>
+        <div class="card-photo-label">
+          <div class="card-photo-name">Anthony<br/>Kim</div>
+          <div class="card-photo-id">ID-002</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-role">Co-Founder · Lead Architect</div>
+        <div class="card-field">
+          <div class="cf-label">// current</div>
+          <div class="cf-val"><strong>Lead Software Engineer · Fiserv CardConnect</strong><br/>Greater Philadelphia</div>
+        </div>
+        <div class="card-field">
+          <div class="cf-label">// expertise</div>
+          <div class="cf-val">18+ yrs spanning telecom billing (7M+ users at Comcast), digital forensics at Nuix, microservices on Kubernetes. 2× Hackathon Award winner.</div>
+        </div>
+        <div class="card-field">
+          <div class="cf-label">// track record</div>
+          <div class="cf-val">Fiserv · Nuix · Comcast · T-Mobile · SK Telecom</div>
+        </div>
+        <div class="card-tags">
+          <span class="ctag">Java</span>
+          <span class="ctag">Spring Boot</span>
+          <span class="ctag">React</span>
+          <span class="ctag">AWS</span>
+          <span class="ctag">Kubernetes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROMAN -->
+    <div class="card">
+      <div class="card-photo">
+        <div class="card-photo-placeholder">
+          <div class="card-photo-icon">RM</div>
+          <div class="card-photo-hint">Photo · coming soon</div>
+        </div>
+        <div class="card-photo-label">
+          <div class="card-photo-name">Roman<br/>Marchuk</div>
+          <div class="card-photo-id">ID-003</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-role">Co-Founder · Business Development</div>
+        <div class="card-field">
+          <div class="cf-label">// current</div>
+          <div class="cf-val"><strong>Agency Founder</strong><br/>Government & Nonprofit sector</div>
+        </div>
+        <div class="card-field">
+          <div class="cf-label">// expertise</div>
+          <div class="cf-val">Deep client-side domain knowledge across government and nonprofit organizations. Bridges the gap between mission and technology — the reason this project exists.</div>
+        </div>
+        <div class="card-field">
+          <div class="cf-label">// details</div>
+          <div class="cf-val">Full profile coming soon.</div>
+        </div>
+        <div class="card-tags">
+          <span class="ctag">Business Dev</span>
+          <span class="ctag">Gov/Nonprofit</span>
+          <span class="ctag">CRM</span>
+          <span class="ctag">Agency Ops</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="services">
+  <div class="svc-header">
+    <div>
+      <span class="s-label">// 02 — Services</span>
+      <h2 class="s-title">What we<br/>build & fix.</h2>
+    </div>
+    <p class="svc-intro">We don't do everything. We do a focused set of things exceptionally well — the things that matter most to organizations running outdated systems and critical missions.</p>
+  </div>
+
+  <div class="svc-list">
+    <div class="svc-row">
+      <div class="svc-n">01</div>
+      <div class="svc-name">Legacy Migration</div>
+      <div class="svc-desc">ASP.NET and legacy platform modernization with zero tolerance for data loss. We preserve your business logic while replacing the parts holding you back.</div>
+      <div class="svc-arrow">↗</div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-n">02</div>
+      <div class="svc-name">Full-Stack Development</div>
+      <div class="svc-desc">End-to-end application development using modern, maintainable stacks. Scalable architecture designed from day one — not patched in later.</div>
+      <div class="svc-arrow">↗</div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-n">03</div>
+      <div class="svc-name">QA & Test Automation</div>
+      <div class="svc-desc">Comprehensive quality assurance across web and mobile. Automated test suites, CI/CD integration, and cross-platform validation — by engineers who've done this at Fiserv scale.</div>
+      <div class="svc-arrow">↗</div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-n">04</div>
+      <div class="svc-name">CRM Modernization</div>
+      <div class="svc-desc">Replacing outdated CRM systems with platforms your team will actually use. We understand nonprofit and government workflows from the inside out.</div>
+      <div class="svc-arrow">↗</div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-n">05</div>
+      <div class="svc-name">Technical Consulting</div>
+      <div class="svc-desc">Honest assessment of what you have, what you need, and how to get there. No upselling — just a clear roadmap from engineers who've seen these mistakes before.</div>
+      <div class="svc-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section why-section">
+  <span class="s-label">// 03 — Why Skaiscraper</span>
+  <h2 class="s-title">Enterprise rigor.<br/><span class="ghost">Mission focus.</span></h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div class="why-title">Big-tech background</div>
+      <div class="why-desc">We've shipped software used by millions at Fiserv, Comcast, T-Mobile, and Nuix. That discipline comes with us to every project.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div class="why-title">Domain knowledge</div>
+      <div class="why-desc">Our business lead works directly in government and nonprofit operations — we understand the constraints, compliance needs, and workflows from the inside.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div class="why-title">Small team, full focus</div>
+      <div class="why-desc">You work with the founders, not junior contractors. Three senior engineers, one project, full attention.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div class="why-title">Philadelphia based</div>
+      <div class="why-desc">We're local, available, and invested in the community we serve. On-site meetings, real accountability, no time-zone friction.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process-section" id="process">
+  <div class="process-cols">
+    <div class="process-left">
+      <span class="s-label">// 04 — Process</span>
+      <h2 class="s-title">No<br/>surprises.</h2>
+      <p style="margin-top:1.5rem;">A clear, structured process so you always know where your project stands — and what comes next.</p>
+    </div>
+    <div class="process-steps">
+      <div class="ps">
+        <div class="ps-n">01</div>
+        <div class="ps-content">
+          <div class="ps-name">Discovery & Audit</div>
+          <div class="ps-desc">We assess your existing system, document what needs to change, and surface risk areas before a single line of code is written.</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="ps-n">02</div>
+        <div class="ps-content">
+          <div class="ps-name">Scope & Roadmap</div>
+          <div class="ps-desc">Fixed scope, clear milestones, honest timelines. Agreed and signed before work begins. No moving targets.</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="ps-n">03</div>
+        <div class="ps-content">
+          <div class="ps-name">Build & Validate</div>
+          <div class="ps-desc">Iterative sprints with automated testing embedded throughout. Every release is validated before it ships.</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="ps-n">04</div>
+        <div class="ps-content">
+          <div class="ps-name">Handoff & Support</div>
+          <div class="ps-desc">Full documentation, knowledge transfer, post-launch support. Your team will own the system as well as we do.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-big">
+        Ready to<br/>
+        <span class="ghost">fix what's</span><br/>
+        broken?
+      </div>
+      <p class="contact-sub">Tell us about your project. We'll respond within one business day with an honest assessment — no sales pitch.</p>
+      <a href="mailto:hello@skaiscraper.tech" class="contact-btn">hello@skaiscraper.tech</a>
+    </div>
+    <div class="contact-right">
+      <div class="ci">
+        <span class="ci-label">Location</span>
+        <span class="ci-val">Philadelphia, PA</span>
+      </div>
+      <div class="ci">
+        <span class="ci-label">Email</span>
+        <span class="ci-val"><a href="mailto:hello@skaiscraper.tech">hello@skaiscraper.tech</a></span>
+      </div>
+      <div class="ci">
+        <span class="ci-label">Website</span>
+        <span class="ci-val"><a href="https://skaiscraper.tech" target="_blank">skaiscraper.tech</a></span>
+      </div>
+      <div class="ci">
+        <span class="ci-label">Availability</span>
+        <span class="ci-val">Open to new projects · 2025</span>
+      </div>
+      <div class="ci">
+        <span class="ci-label">Specialization</span>
+        <span class="ci-val">Government & Nonprofit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Skaiscraper LLC · Philadelphia, PA</p>
+  <p>skaiscraper.tech</p>
+</footer>
+
+</body>
+</html>
