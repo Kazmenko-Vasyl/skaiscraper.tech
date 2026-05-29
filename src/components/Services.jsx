@@ -17,7 +17,7 @@ export default function Services() {
             build & fix.
           </h2>
         </div>
-        <p className="text-[12px] text-sk-mid leading-[1.8] font-light max-w-[340px]">
+        <p className="text-[14px] text-sk-mid leading-[1.8] font-light max-w-[360px]">
           We don't do everything. We do a focused set of things exceptionally
           well — the things that matter most to organizations running outdated
           systems and critical missions.
@@ -38,7 +38,7 @@ export default function Services() {
             <div className="text-[clamp(1rem,1.8vw,1.4rem)] font-bold tracking-[-0.03em] text-sk-black leading-[1.1] transition-[letter-spacing] duration-300 group-hover:tracking-[-0.01em]">
               {svc.name}
             </div>
-            <div className="hidden md:block text-[11px] text-sk-mid leading-[1.75] font-light">
+            <div className="hidden md:block text-[13px] text-sk-mid leading-[1.7] font-light">
               {svc.desc}
             </div>
             <div className="hidden md:block text-[16px] text-sk-light pt-1 transition-all duration-200 group-hover:text-sk-black group-hover:translate-x-[3px] group-hover:-translate-y-[3px]">

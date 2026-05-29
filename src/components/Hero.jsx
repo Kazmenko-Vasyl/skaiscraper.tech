@@ -3,9 +3,8 @@ import PhillyLineSkyline from './PhillyLineSkyline.jsx'
 
 const SEGMENTS = [
   { text: 'Enterprise', className: '' },
-  { text: 'software', className: 'text-transparent [-webkit-text-stroke:1.5px_#0c0c0c]' },
-  { text: 'for the', className: 'pl-6 md:pl-16' },
-  { text: 'public good.', className: '' },
+  { text: 'software,', className: 'text-transparent [-webkit-text-stroke:1.5px_#0c0c0c]' },
+  { text: 'built to last.', className: 'pl-6 md:pl-16' },
 ]
 const TOTAL_CHARS = SEGMENTS.reduce((sum, s) => sum + s.text.length, 0)
 const SEGMENT_OFFSETS = SEGMENTS.reduce((acc, s, i) => {
@@ -23,17 +22,17 @@ export default function Hero() {
 
   return (
     <section className="hero min-h-screen pt-14 grid grid-rows-[1fr_auto] bg-sk-white relative overflow-hidden">
-      <div className="absolute inset-x-0 bottom-[32%] md:bottom-[34%] z-0 pointer-events-none sk-skyline-reveal">
+      <div className="absolute inset-x-0 top-14 md:top-auto md:bottom-[34%] z-0 pointer-events-none sk-skyline-reveal">
         <PhillyLineSkyline className="w-full h-auto sk-skyline-mask" />
       </div>
 
-      <div className="relative z-[2] flex flex-col justify-center px-6 md:px-12 pt-20 pb-12">
+      <div className="relative z-[2] flex flex-col justify-center px-6 md:px-12 pt-20 pb-12 md:-translate-y-16">
         <div className="sk-anim-up-1 flex items-center gap-3 text-[10px] tracking-section uppercase text-sk-mid mb-10 before:content-[''] before:w-8 before:h-px before:bg-sk-mid">
-          Philadelphia, PA · Est. 2025 · skaiscraper.tech
+          Philadelphia, PA · Custom software · skaiscraper.tech
         </div>
 
         <h1
-          aria-label="Enterprise software for the public good."
+          aria-label="Enterprise software, built to last."
           className="font-bold tracking-[-0.04em] leading-[0.95] text-sk-black mb-12 max-w-[1000px] text-[2.2rem] md:text-[clamp(2.6rem,5.5vw,4.75rem)]"
         >
           <span aria-hidden="true">
@@ -75,8 +74,8 @@ export default function Hero() {
             // what we do
           </div>
           <div className="text-[13px] text-sk-black leading-relaxed">
-            Legacy modernization, full-stack development & QA automation for
-            government and nonprofit organizations.
+            Legacy modernization, full-stack development & QA automation,
+            built and tested at enterprise scale.
           </div>
         </div>
 

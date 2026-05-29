@@ -2,21 +2,21 @@ export const whyItems = [
   {
     n: '01',
     title: 'Big-tech background',
-    desc: "We've shipped software used by millions at Fiserv, Comcast, T-Mobile, and Nuix. That discipline comes with us to every project.",
+    desc: "We've shipped software used by millions — at Fiserv, Comcast, T-Mobile, and Nuix. That engineering discipline comes with us to every project.",
   },
   {
     n: '02',
-    title: 'Domain knowledge',
-    desc: 'Our business lead works directly in government and nonprofit operations — we understand the constraints, compliance needs, and workflows from the inside.',
+    title: 'Business experience',
+    desc: 'Our CEO has founded and run his own companies, building the software behind them. We get how a business actually works — not just the code.',
   },
   {
     n: '03',
-    title: 'Small team, full focus',
-    desc: 'You work with the founders, not junior contractors. Three senior engineers, one project, full attention.',
+    title: 'Small senior team',
+    desc: 'You work directly with the founders, not junior contractors. A small, senior team that gives your project full attention.',
   },
   {
     n: '04',
     title: 'Philadelphia based',
-    desc: "We're local, available, and invested in the community we serve. On-site meetings, real accountability, no time-zone friction.",
+    desc: 'Local and available — in your time zone, on-site when it helps. No offshore hand-offs, no time-zone friction.',
   },
 ]
