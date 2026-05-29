@@ -27,11 +27,11 @@ export default function Hero() {
 
   return (
     <section className="hero min-h-screen pt-14 grid grid-rows-[1fr_auto] bg-sk-white relative overflow-hidden">
-      <div className="absolute left-1/2 -translate-x-1/2 top-14 md:top-16 w-full max-w-[1440px] z-0 pointer-events-none sk-skyline-reveal">
+      <div className="absolute left-1/2 -translate-x-1/2 top-14 md:top-0 w-full max-w-[1440px] z-0 pointer-events-none sk-skyline-reveal">
         <PhillyLineSkyline className="w-full h-auto sk-skyline-mask" />
       </div>
 
-      <div className="relative z-[2] flex flex-col justify-center px-6 md:px-12 pt-20 pb-12 md:translate-y-16">
+      <div className="relative z-[2] flex flex-col justify-center px-6 md:px-12 pt-20 pb-12 md:translate-y-28">
         <div className="sk-anim-up-1 flex items-center gap-3 text-[10px] tracking-section uppercase text-sk-mid mb-10 before:content-[''] before:w-8 before:h-px before:bg-sk-mid">
           Philadelphia, PA · Custom software · skaiscraper.tech
         </div>
