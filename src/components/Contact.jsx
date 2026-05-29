@@ -22,10 +22,10 @@ export default function Contact() {
             with an honest assessment — no sales pitch.
           </p>
           <a
-            href="mailto:romamarch@gmail.com"
+            href="mailto:skaiscraper.tech@gmail.com"
             className="inline-block mt-10 text-[11px] tracking-[0.18em] uppercase px-8 py-3.5 bg-sk-white text-sk-black no-underline font-bold hover:opacity-80 transition-opacity"
           >
-            romamarch@gmail.com
+            skaiscraper.tech@gmail.com
           </a>
         </div>
 

@@ -1,24 +1,29 @@
 import { useEffect, useState, Fragment } from 'react'
 import PhillyLineSkyline from './PhillyLineSkyline.jsx'
 
-const SEGMENTS = [
+const PREFIX = [
   { text: 'Enterprise', className: '' },
   { text: 'software,', className: 'text-transparent [-webkit-text-stroke:1.5px_#0c0c0c]' },
-  { text: 'built to last.', className: 'pl-6 md:pl-16' },
+  { text: 'built to ', className: 'pl-6 md:pl-16' },
 ]
-const TOTAL_CHARS = SEGMENTS.reduce((sum, s) => sum + s.text.length, 0)
-const SEGMENT_OFFSETS = SEGMENTS.reduce((acc, s, i) => {
-  acc.push((acc[i - 1] ?? 0) + (i === 0 ? 0 : SEGMENTS[i - 1].text.length))
+const PREFIX_OFFSETS = PREFIX.reduce((acc, s, i) => {
+  acc.push((acc[i - 1] ?? 0) + (i === 0 ? 0 : PREFIX[i - 1].text.length))
   return acc
 }, [])
+const PREFIX_LEN = PREFIX.reduce((sum, s) => sum + s.text.length, 0)
+const LINE_END_OFFSETS = [PREFIX_OFFSETS[1], PREFIX_OFFSETS[2]] // ends of line 1 & 2
 
-const PER_CHAR_MS = 55
+const WORDS = ['last.', 'scale.', 'ship.', 'evolve.']
+
+const TYPE_MS = 55
+const DELETE_MS = 32
+const HOLD_MS = 1900
 const LINE_END_PAUSE_MS = 280
 const INITIAL_DELAY_MS = 400
 
 export default function Hero() {
-  const visible = useTypewriter(TOTAL_CHARS)
-  const activeIdx = findActiveSegment(visible)
+  const { prefix, wordIndex, word } = useCyclingHeadline()
+  const prefixComplete = prefix >= PREFIX_LEN
 
   return (
     <section className="hero min-h-screen pt-14 grid grid-rows-[1fr_auto] bg-sk-white relative overflow-hidden">
@@ -36,22 +41,28 @@ export default function Hero() {
           className="font-bold tracking-[-0.04em] leading-[0.95] text-sk-black mb-12 max-w-[1000px] text-[2.2rem] md:text-[clamp(2.6rem,5.5vw,4.75rem)]"
         >
           <span aria-hidden="true">
-            {SEGMENTS.map((seg, idx) => {
-              const start = SEGMENT_OFFSETS[idx]
-              const segVisible = Math.max(0, Math.min(seg.text.length, visible - start))
-              const isComplete = visible >= start + seg.text.length
-              const isActive = idx === activeIdx
-              if (segVisible === 0) return null
+            {PREFIX.map((seg, idx) => {
+              const start = PREFIX_OFFSETS[idx]
+              const vis = Math.max(0, Math.min(seg.text.length, prefix - start))
+              if (vis === 0) return null
+              const complete = prefix >= start + seg.text.length
+              const caretHere = !prefixComplete && !complete
               return (
                 <Fragment key={idx}>
                   <span className={seg.className}>
-                    {seg.text.slice(0, segVisible)}
-                    {isActive && <Caret />}
+                    {seg.text.slice(0, vis)}
+                    {caretHere && <Caret />}
                   </span>
-                  {isComplete && idx < SEGMENTS.length - 1 && <br />}
+                  {complete && idx < PREFIX.length - 1 && <br />}
                 </Fragment>
               )
             })}
+            {prefixComplete && (
+              <span>
+                {WORDS[wordIndex].slice(0, word)}
+                <Caret />
+              </span>
+            )}
           </span>
         </h1>
       </div>
@@ -97,38 +108,61 @@ function Caret() {
   return <span className="sk-caret" aria-hidden="true" />
 }
 
-function findActiveSegment(visible) {
-  if (visible === 0) return -1
-  let idx = -1
-  for (let i = 0; i < SEGMENTS.length; i++) {
-    if (visible > SEGMENT_OFFSETS[i]) idx = i
-  }
-  return idx
-}
-
-function useTypewriter(total) {
-  const [visible, setVisible] = useState(0)
+function useCyclingHeadline() {
+  const [state, setState] = useState({ prefix: 0, wordIndex: 0, word: 0 })
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduced) {
-        setVisible(total)
-        return
-      }
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setState({ prefix: PREFIX_LEN, wordIndex: 0, word: WORDS[0].length })
+      return
     }
 
     let cancelled = false
-    let i = 0
     let timer
+    let prefix = 0
+    let wordIndex = 0
+    let word = 0
+    let phase = 'prefix' // 'prefix' | 'type' | 'hold' | 'delete'
 
     const tick = () => {
-      if (cancelled || i >= total) return
-      i += 1
-      setVisible(i)
-      const atLineEnd = isCharLineEnd(i)
-      const delay = atLineEnd ? LINE_END_PAUSE_MS : PER_CHAR_MS
-      timer = setTimeout(tick, delay)
+      if (cancelled) return
+
+      if (phase === 'prefix') {
+        prefix += 1
+        setState({ prefix, wordIndex, word })
+        if (prefix >= PREFIX_LEN) {
+          phase = 'type'
+          timer = setTimeout(tick, LINE_END_PAUSE_MS)
+        } else {
+          const atLineEnd = LINE_END_OFFSETS.includes(prefix)
+          timer = setTimeout(tick, atLineEnd ? LINE_END_PAUSE_MS : TYPE_MS)
+        }
+      } else if (phase === 'type') {
+        word += 1
+        setState({ prefix, wordIndex, word })
+        if (word >= WORDS[wordIndex].length) {
+          phase = 'hold'
+          timer = setTimeout(tick, HOLD_MS)
+        } else {
+          timer = setTimeout(tick, TYPE_MS)
+        }
+      } else if (phase === 'hold') {
+        phase = 'delete'
+        timer = setTimeout(tick, DELETE_MS)
+      } else if (phase === 'delete') {
+        word -= 1
+        setState({ prefix, wordIndex, word })
+        if (word <= 0) {
+          wordIndex = (wordIndex + 1) % WORDS.length
+          phase = 'type'
+          timer = setTimeout(tick, TYPE_MS + 160)
+        } else {
+          timer = setTimeout(tick, DELETE_MS)
+        }
+      }
     }
 
     timer = setTimeout(tick, INITIAL_DELAY_MS)
@@ -136,14 +170,7 @@ function useTypewriter(total) {
       cancelled = true
       clearTimeout(timer)
     }
-  }, [total])
+  }, [])
 
-  return visible
-}
-
-function isCharLineEnd(charIndex) {
-  for (let i = 0; i < SEGMENTS.length - 1; i++) {
-    if (charIndex === SEGMENT_OFFSETS[i] + SEGMENTS[i].text.length) return true
-  }
-  return false
+  return state
 }

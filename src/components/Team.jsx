@@ -48,7 +48,7 @@ function TeamCard({ member }) {
   return (
     <>
       <div
-        className="flip-card cursor-pointer select-none"
+        className="group flip-card cursor-pointer select-none transition-transform duration-300 ease-out hover:-translate-y-1.5"
         onClick={toggle}
         onKeyDown={onKey}
         role="button"
@@ -72,12 +72,15 @@ function CardFront({ member, onReadMore }) {
   return (
     <article className="flip-face bg-white border border-sk-border overflow-hidden transition-colors duration-300 hover:border-sk-mid flex flex-col h-full md:min-h-[720px]">
       <div className="px-5 pt-5 pb-5 flex-1 flex flex-col">
-        <div className="flex justify-between items-start">
+        <div className="flex justify-between items-center">
           <div className="text-[9px] tracking-[0.16em] uppercase text-[#b5b0a8]">
             {member.id}
           </div>
-          <div className="text-[8px] tracking-[0.2em] uppercase text-[#b5b0a8]">
-            More ↻
+          <div className="flex items-center gap-1.5 text-[9px] tracking-[0.18em] uppercase text-sk-mid border border-sk-border px-2.5 py-1.5 transition-colors duration-300 group-hover:border-sk-black group-hover:text-sk-black">
+            Flip
+            <span className="text-[12px] leading-none inline-block transition-transform duration-500 group-hover:rotate-180">
+              ↻
+            </span>
           </div>
         </div>
 
@@ -166,8 +169,11 @@ function CardBack({ member }) {
   return (
     <article className="flip-face flip-face-back bg-white border border-sk-border overflow-hidden flex flex-col h-full md:min-h-[720px]">
       <div className="px-5 pt-5 pb-4 border-b border-sk-border flex justify-between items-start">
-        <div className="text-[8px] tracking-[0.2em] uppercase text-sk-mid">
-          ↺ Back
+        <div className="flex items-center gap-1.5 text-[9px] tracking-[0.18em] uppercase text-sk-mid border border-sk-border px-2.5 py-1.5 transition-colors duration-300 group-hover:border-sk-black group-hover:text-sk-black">
+          <span className="text-[12px] leading-none inline-block transition-transform duration-500 group-hover:-rotate-180">
+            ↺
+          </span>
+          Back
         </div>
         <div className="text-right">
           <div className="text-[9px] tracking-[0.16em] uppercase text-[#b5b0a8]">
