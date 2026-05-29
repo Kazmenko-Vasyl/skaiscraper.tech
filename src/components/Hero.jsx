@@ -27,7 +27,7 @@ export default function Hero() {
 
   return (
     <section className="hero min-h-screen pt-14 grid grid-rows-[1fr_auto] bg-sk-white relative overflow-hidden">
-      <div className="absolute inset-x-0 top-14 md:top-16 z-0 pointer-events-none sk-skyline-reveal">
+      <div className="absolute left-1/2 -translate-x-1/2 top-14 md:top-16 w-full max-w-[1440px] z-0 pointer-events-none sk-skyline-reveal">
         <PhillyLineSkyline className="w-full h-auto sk-skyline-mask" />
       </div>
 
